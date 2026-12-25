@@ -1,7 +1,20 @@
 <?php
 
+use App\Http\Controllers\RedactionController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+
+// HOW A ROUTE WORKS
+// Route::get(url, action)  = answers when the browser READS a page
+// Route::post(url, action) = answers when the browser SENDS data
+//
+//   url    : the address, for example 'redaction' = /redaction
+//   action : [the class, 'the function'] to run
+//            Laravel creates the class and calls the function,
+//            and gives it $request automatically
+//
+// ->middleware([...]) : checks done BEFORE the function (logged in + email verified)
+// ->name('...')       : nickname of the route, used by route('...') and to_route('...')
 
 Route::get('/', function () {
     return Inertia::render('Welcome');
@@ -11,10 +24,25 @@ Route::get('dashboard', function () {
     return Inertia::render('Dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
-Route::get('redaction', function () {
-    return Inertia::render('redaction/Index');
-})->middleware(['auth', 'verified'])->name('redaction');
+// --- Redaction (logged-in users only) ---
 
+// show my conversations
+Route::get('redaction', [RedactionController::class, 'index'])
+    ->middleware(['auth', 'verified'])->name('redaction');
+
+// create a new conversation
+Route::post('redaction', [RedactionController::class, 'store'])
+    ->middleware(['auth', 'verified'])->name('redaction.store');
+
+// open one conversation, for example /redaction/5
+Route::get('redaction/{conversation}', [RedactionController::class, 'show'])
+    ->middleware(['auth', 'verified'])->name('redaction.show');
+    
+// send a message in a conversation
+Route::post('redaction/{conversation}', [RedactionController::class, 'send'])
+    ->middleware(['auth', 'verified'])->name('redaction.send');
+
+    
 Route::get('pdf-check', function () {
     return Inertia::render('pdf-check/Index');
 })->middleware(['auth', 'verified'])->name('pdf-check');
