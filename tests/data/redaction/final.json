@@ -1,0 +1,119 @@
+[
+    {
+        "text": "Remboursement de 568,40 € pour Yasmine Aubertin, séjour annulé du 24 au 31 janvier. RIB reçu ce matin : FR74 3000 6018 4207 3951 6284 073. Dis lui que c'est parti et qu'il faut compter une semaine",
+        "hide": [
+            "FR74 3000 6018 4207 3951 6284 073"
+        ],
+        "keep": [
+            "568,40 €",
+            "Yasmine Aubertin",
+            "24 au 31 janvier"
+        ]
+    },
+    {
+        "text": "Belén paga con la 4111 1111 1111 1111 los 1.240,50 € que faltan del crucero. Mandale confirmacion a belen.quiroga+viajes@example.com y recuerdale que embarca el 22/05/2027 en Barcelona",
+        "hide": [
+            "4111 1111 1111 1111",
+            "belen.quiroga+viajes@example.com"
+        ],
+        "keep": [
+            "1.240,50 €",
+            "22/05/2027"
+        ]
+    },
+    {
+        "text": "New passport came through for Callum Reyes, it's A 4071 8265, old one was A21660394. Booking ZT5R9M still has the old number. Can you draft a msg to the airline to update it? He flies 05/07/2027, he was born 05/07/1988. US cell (212) 555-0147.",
+        "hide": [
+            "A 4071 8265",
+            "A21660394",
+            "05/07/1988",
+            "(212) 555-0147"
+        ],
+        "keep": [
+            "Callum Reyes",
+            "ZT5R9M",
+            "05/07/2027"
+        ]
+    },
+    {
+        "text": "Passeport de Léonie Prigent : 21ck70934, il expire le 15/08/2027 et elle rentre de Bali le 02/03/2027, ça passe pour les 6 mois ? Elle est née le 15.08.1994. Si non prépare lui un mail à leonie.prigent@example.com, sinon laisse tomber",
+        "hide": [
+            "21ck70934",
+            "15.08.1994",
+            "leonie.prigent@example.com"
+        ],
+        "keep": [
+            "Léonie Prigent",
+            "15/08/2027",
+            "02/03/2027"
+        ]
+    },
+    {
+        "text": "hi, what's the baggage allowance wording we normally use for AF1681? client has 2 bags of 23 kg, e-ticket 0572418830561, flying 03/02/2027, seat 14C. just need two lines",
+        "hide": [],
+        "keep": [
+            "AF1681",
+            "23 kg",
+            "0572418830561",
+            "03/02/2027"
+        ]
+    },
+    {
+        "text": "Pax list for the Lisbon trip:\n1) HOLLIS/GRAHAM MR  dob 17MAR59  ppt 532817046\n2) HOLLIS/JUNE MRS  dob 02NOV61  ppt 548120933\nTP1363 LHR-LIS 14APR27, PNR K9WX3F. Pls turn this into a friendly confirmation email, total £684.20",
+        "hide": [
+            "17MAR59",
+            "532817046",
+            "02NOV61",
+            "548120933"
+        ],
+        "keep": [
+            "14APR27",
+            "K9WX3F",
+            "£684.20"
+        ]
+    },
+    {
+        "text": "card got declined again :( 5555-5555-5555-4444, amount USD 2,310.00 for the safari deposit. How do I ask Mr Okafor for another card without sounding rude",
+        "hide": [
+            "5555-5555-5555-4444"
+        ],
+        "keep": [
+            "USD 2,310.00",
+            "Mr Okafor"
+        ]
+    },
+    {
+        "text": "buenas, me pasas un texto para la familia Arregui? vuelo UX1094 el 14/02/2027, salida 07:25, q esten en el mostrador 2h antes. loc M4TR8Z",
+        "hide": [],
+        "keep": [
+            "Arregui",
+            "UX1094",
+            "14/02/2027",
+            "M4TR8Z"
+        ]
+    },
+    {
+        "text": "Transfert du mail de l'hôtel :\n\"Merci de confirmer l'identité des voyageurs : Elio Marchetti NIE X 6240917 M, Paola Marchetti DNI 71904236L. Arrivée 2027-05-13, 4 nuits, 612 EUR.\"\nLe DNI de Paola me semble faux, tu peux lui écrire pour qu'elle vérifie ? paola-marchetti@voyages.example",
+        "hide": [
+            "X 6240917 M",
+            "71904236L",
+            "paola-marchetti@voyages.example"
+        ],
+        "keep": [
+            "Elio Marchetti",
+            "Paola Marchetti",
+            "2027-05-13",
+            "612 EUR"
+        ]
+    },
+    {
+        "text": "que documentación pide Marruecos para un menor que viaja solo con la abuela? expediente 20270318, tarifa 129,90 por trayecto, ida 18-03-2027 y vuelta 25-03-2027",
+        "hide": [],
+        "keep": [
+            "20270318",
+            "129,90",
+            "18-03-2027",
+            "25-03-2027"
+        ]
+    }
+]
