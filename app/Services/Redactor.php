@@ -125,6 +125,11 @@ class Redactor
             return $this->topic($value, $text) === $type;
         }
 
+        // 8 digits (25565854): could be anything, hide only after a phone word
+        if ($type === 'PHONE' && strlen(str_replace(' ', '', $value)) === 8) {
+            return $this->topic($value, $text) === 'PHONE';
+        }
+
         // no space and no "+": hide, except just after a file word ("dossier 0619274835")
         // REFERENCE = the file words ("dossier", "booking") in config/context_words.php
         if (in_array($type, ['PASSPORT', 'PHONE']) && ctype_alnum($value)) {
