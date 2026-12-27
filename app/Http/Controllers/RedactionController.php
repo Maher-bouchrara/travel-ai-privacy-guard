@@ -51,6 +51,7 @@ class RedactionController extends Controller
             'conversations' => Conversation::where('user_id', $request->user()->id)->get(),
             'conversationId' => $conversation->id,   // the one that is open
             'messages' => $messages,
+            'unsure' => $redactor->unsure,   // the values to ask about (often empty)
         ]);
     }
 
@@ -59,12 +60,21 @@ class RedactionController extends Controller
     {
         // SECURITY: only the owner can write here
         abort_if($conversation->user_id !== $request->user()->id, 404);
+        
+        // the values the user wants to keep (often empty)
+        $redactor->keep = $request->input('keep', []);
 
         // 1. HIDE. If anything goes wrong, nothing is sent or saved
         try {
             $hiddenText = $redactor->hide($request->input('text'), $conversation);
         } catch (Throwable $error) {
             return back()->withErrors(['text' => 'Message not sent: the personal data could not be hidden.']);
+        }
+
+        // NOT SURE? Stop here and show the questions: nothing is sent or saved as a message
+        // answered = true when the user has clicked Hide or Keep for each value
+        if ($redactor->unsure && ! $request->boolean('answered')) {
+            return $this->show($request, $conversation, $redactor);
         }
 
         // 2. ASK THE MODEL, and join its pieces ("[EMA" + "IL_1]")

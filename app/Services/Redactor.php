@@ -6,6 +6,7 @@ use App\Models\Conversation;
 use Exception;
 use Illuminate\Support\Str;
 
+
 // Hides personal data before the model sees it, and puts it back in the answer.
 //
 //   hide()    : "Write to ana@example.com"  ->  "Write to [EMAIL_1]"
@@ -18,6 +19,13 @@ use Illuminate\Support\Str;
 //   4. SAVE     placeholder()  put it in the vault and return [EMAIL_1]
 class Redactor
 {
+    // The values we are not sure about: we will ask the user
+    public array $unsure = [];
+    
+    // The values the user wants to keep
+    public array $keep = [];
+
+
     // Hide all the personal data of a message
     public function hide(string $text, Conversation $conversation): string
     {
@@ -102,6 +110,11 @@ class Redactor
     // 3. DECIDE: true = hide, false = keep
     private function isPersonal(string $type, string $value, string $text): bool
     {
+        // the user said "keep"
+        if (in_array($value, $this->keep, true)) {
+            return false;
+        }
+
         // a date has its own rule
         if ($type === 'BIRTHDATE') {
             return $this->isBirthDate($value, $text);
@@ -115,7 +128,14 @@ class Redactor
         // no space and no "+": hide, except just after a file word ("dossier 0619274835")
         // REFERENCE = the file words ("dossier", "booking") in config/context_words.php
         if (in_array($type, ['PASSPORT', 'PHONE']) && ctype_alnum($value)) {
-            return $this->topic($value, $text, 2) !== 'REFERENCE';
+            // file word just before the number: keep
+            if ($this->topic($value, $text, 2) === 'REFERENCE') {
+                return false;
+            }
+            // file word a bit further: not sure, so ask the user
+            if ($this->topic($value, $text) === 'REFERENCE') {
+                $this->unsure[] = $value;
+            }
         }
 
         // the shape is clear (email, IBAN, +34 612 345 678...): hide
@@ -147,7 +167,14 @@ class Redactor
             $year += $year > 40 ? 1900 : 2000;
         }
 
-        // before this year -> birth date. This year or later -> trip date
+        // this year or last year: not sure, so ask the user, and hide it for now
+        if ($year === now()->year || $year === now()->year - 1) {
+            $this->unsure[] = $value;
+
+            return true;
+        }
+
+        // older: hide. After this year: keep
         return $year < now()->year;
     }
 

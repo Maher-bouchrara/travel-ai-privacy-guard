@@ -55,12 +55,9 @@ php artisan test
 
 ### Redaction
 
-- **Compare words by meaning, not only by spelling.** Today, a word near a value must be in the
-  dictionary (`config/context_words.php`). A small multilingual embedding model, running locally,
-  could turn the words into vectors and measure the distance to each topic, so "ring her at" would
-  be close to "call her at" without adding "ring" to the list. It would cost more memory and time per
-  message, so I would keep the dictionary first and use the model only when no word is known.
-- **Use a score instead of yes or no.** Each value would get a score (how clear its shape is, plus
-  what the words around it say). High: hide. Low: keep. In the middle: ask the user.
-- **Add a small local AI model** (for example GLiNER) to find people's names and to tell a birth date
-  from a trip date when no known word is near. I have not tested it.
+- **Birth date or trip date?** With no known word nearby, I only look at the year, which is a guess.
+  Better: read the whole sentence, or compare with the client's real bookings.
+- **Compare words by meaning** with a small local embedding model, so "ring her" works like "call her"
+  without adding every word to the list.
+- **Use a score** instead of yes or no: high = hide, low = keep, middle = ask the user.
+- **Find people's names** with a small local AI model (for example GLiNER, not tested yet).

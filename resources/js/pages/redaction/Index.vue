@@ -11,10 +11,11 @@ const props = defineProps<{
     conversations: { id: number }[];
     conversationId?: number;
     messages?: { id: number; hidden_text: string; final_answer: string }[];
+    unsure?: string[]; // the values to ask about
 }>();
 
-// the form: one field, "text"
-const form = useForm({ text: '' });
+// the form: the message, and the answers to the questions
+const form = useForm({ text: '', answered: false, keep: [] as string[] });
 
 // button "New conversation" -> store() in the controller
 function newConversation() {
@@ -23,9 +24,17 @@ function newConversation() {
 
 // button "Send" -> send() in the controller
 function send() {
+    // questions on the screen? then this click is the answer
+    form.answered = !!props.unsure?.length;
+
     form.post(route('redaction.send', props.conversationId), {
-        // no error: empty the text box
-        onSuccess: () => form.reset(),
+        // message sent: empty the form. Questions to answer: keep the text
+        onSuccess: (page) => {
+            if ((page.props.unsure as string[]).length === 0) {
+                form.text = '';
+                form.keep = [];
+            }
+        },
     });
 }
 </script>
@@ -61,6 +70,16 @@ function send() {
 
                     <!-- the reason, if the message was not sent -->
                     <p v-if="form.errors.text" class="text-red-500">{{ form.errors.text }}</p>
+
+                    <!-- not sure: ask the user. Not ticked = hidden -->
+                    <div v-if="unsure?.length" class="rounded border border-yellow-500 p-4">
+                        <p>Not sent yet. Tick what is NOT personal. The rest will be hidden.</p>
+
+                        <label v-for="value in new Set(unsure)" :key="value" class="flex gap-2">
+                            <input v-model="form.keep" type="checkbox" :value="value" />
+                            Keep {{ value }}
+                        </label>
+                    </div>
 
                     <Button type="submit" :disabled="form.processing">Send</Button>
                 </form>
