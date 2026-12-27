@@ -42,6 +42,10 @@ Route::get('redaction/{conversation}', [RedactionController::class, 'show'])
 Route::post('redaction/{conversation}', [RedactionController::class, 'send'])
     ->middleware(['auth', 'verified'])->name('redaction.send');
 
+// delete a conversation
+Route::delete('redaction/{conversation}', [RedactionController::class, 'destroy'])
+    ->middleware(['auth', 'verified'])->name('redaction.destroy');
+
     
 Route::get('pdf-check', function () {
     return Inertia::render('pdf-check/Index');

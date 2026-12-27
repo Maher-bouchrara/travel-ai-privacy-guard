@@ -42,6 +42,7 @@ class RedactionController extends Controller
         foreach ($conversation->messages as $message) {
             $messages[] = [
                 'id' => $message->id,
+                'text' => $redactor->restore($message->hidden_text, $conversation),   // what I wrote
                 'hidden_text' => $message->hidden_text,   // what the model received
                 'final_answer' => $redactor->restore($message->hidden_answer, $conversation),
             ];
@@ -53,6 +54,18 @@ class RedactionController extends Controller
             'messages' => $messages,
             'unsure' => $redactor->unsure,   // the values to ask about (often empty)
         ]);
+    }
+
+    // DELETE /redaction/{conversation} : delete a conversation
+    public function destroy(Request $request, Conversation $conversation)
+    {
+        // SECURITY: only the owner can delete it
+        abort_if($conversation->user_id !== $request->user()->id, 404);
+
+        // the database also deletes its messages and its hidden values (cascadeOnDelete)
+        $conversation->delete();
+
+        return to_route('redaction');
     }
 
     // POST /redaction/{conversation} : send a message
