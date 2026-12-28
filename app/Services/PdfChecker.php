@@ -43,6 +43,9 @@ class PdfChecker
     // One person = one passport number or one birth date
     private function countPeople(string $text): int
     {
+        // write all the accents the same way (some computers write "é" as "e" + "´")
+        $text = normalizer_normalize($text);
+
         // implode = join all the reference words: "booking|ticket|..." (| means "or")
         $words = implode('|', config('context_words.REFERENCE'));
 

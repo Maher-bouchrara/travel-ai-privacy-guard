@@ -29,6 +29,9 @@ class Redactor
     // Hide all the personal data of a message
     public function hide(string $text, Conversation $conversation): string
     {
+        // write all the accents the same way (some computers write "é" as "e" + "´")
+        $text = normalizer_normalize($text);
+
         // one type at a time, in the order of the file
         foreach (config('pii_patterns') as $type => $pattern) {
             $text = $this->replace($type, $pattern, $text, $conversation);
