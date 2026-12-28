@@ -41,26 +41,33 @@ function choose(version: string) {
             <form class="flex gap-3" @submit.prevent="form.get(route('help-search'))">
                 <Input v-model="form.question" placeholder="How do I cancel my trip?" />
                 <Button type="submit">Search</Button>
+                <!-- reset: open the page again, with no question -->
+                <Button type="button" variant="outline" @click="router.get(route('help-search'), { version })">Reset</Button>
             </form>
 
-            <!-- the articles found, the best one first -->
+            <!-- the articles found: click a title to see the text (the first one is open) -->
             <p v-if="question && !articles?.length">No article found.</p>
-            <div v-for="article in articles" :key="article.id" class="rounded-lg border p-4">
-                <h2 class="font-semibold">{{ article.id }}. {{ article.title }}</h2>
-                <p>{{ article.text }}</p>
-                <p class="text-xs opacity-60">Score: {{ article.score }}</p>
-            </div>
+            <details v-for="(article, index) in articles" :key="article.id" :open="index === 0" class="rounded-lg border p-3">
+                <summary class="cursor-pointer font-semibold">
+                    {{ article.id }}. {{ article.title }}
+                    <span class="text-xs opacity-60">score: {{ article.score }}</span>
+                </summary>
+                <p class="mt-2 text-sm">{{ article.text }}</p>
+            </details>
 
             <!-- test -> run() in the controller -->
             <Button variant="outline" @click="router.get(route('help-search.run'), { version })">Run the 30 questions</Button>
 
-            <div v-if="wrong && total" class="flex flex-col gap-2 rounded-lg border p-4">
-                <h2 class="font-semibold">{{ total - wrong.length }} of {{ total }} questions found the right article first</h2>
-                <p v-for="item in wrong" :key="item.question">
+            <!-- the score: click to see the wrong questions -->
+            <details v-if="wrong && total" class="rounded-lg border p-3">
+                <summary class="cursor-pointer font-semibold">
+                    {{ total - wrong.length }} of {{ total }} questions found the right article first
+                </summary>
+                <p v-for="item in wrong" :key="item.question" class="mt-2 text-sm">
                     {{ item.question }}
                     <span class="text-xs opacity-60">right: {{ item.article }}, found: {{ item.found ?? 'nothing' }}</span>
                 </p>
-            </div>
+            </details>
         </div>
     </AppLayout>
 </template>
