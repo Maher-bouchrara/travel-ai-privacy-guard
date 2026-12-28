@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\HelpSearchController;
 use App\Http\Controllers\PdfCheckController;
 use App\Http\Controllers\RedactionController;
 use Illuminate\Support\Facades\Route;
@@ -58,9 +59,15 @@ Route::get('pdf-check', [PdfCheckController::class, 'index'])
 Route::post('pdf-check', [PdfCheckController::class, 'check'])
     ->middleware(['auth', 'verified'])->name('pdf-check.check');
 
-Route::get('help-search', function () {
-    return Inertia::render('help-search/Index');
-})->middleware(['auth', 'verified'])->name('help-search');
+// --- HelpSearch (logged-in users only) ---
+
+// show the page, and search
+Route::get('help-search', [HelpSearchController::class, 'index'])
+    ->middleware(['auth', 'verified'])->name('help-search');
+
+// run the 30 questions
+Route::get('help-search/run', [HelpSearchController::class, 'run'])
+    ->middleware(['auth', 'verified'])->name('help-search.run');
 
 require __DIR__.'/settings.php';
 require __DIR__.'/auth.php';
