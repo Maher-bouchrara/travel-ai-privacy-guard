@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PdfCheckController;
 use App\Http\Controllers\RedactionController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -47,9 +48,15 @@ Route::delete('redaction/{conversation}', [RedactionController::class, 'destroy'
     ->middleware(['auth', 'verified'])->name('redaction.destroy');
 
     
-Route::get('pdf-check', function () {
-    return Inertia::render('pdf-check/Index');
-})->middleware(['auth', 'verified'])->name('pdf-check');
+// --- PdfCheck (logged-in users only) ---
+
+// show the page
+Route::get('pdf-check', [PdfCheckController::class, 'index'])
+    ->middleware(['auth', 'verified'])->name('pdf-check');
+
+// check a PDF
+Route::post('pdf-check', [PdfCheckController::class, 'check'])
+    ->middleware(['auth', 'verified'])->name('pdf-check.check');
 
 Route::get('help-search', function () {
     return Inertia::render('help-search/Index');
