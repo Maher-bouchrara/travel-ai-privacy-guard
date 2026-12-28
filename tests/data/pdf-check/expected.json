@@ -1,0 +1,10 @@
+[
+    {"file": "list-table.pdf", "result": "list", "pages": [3], "people": 6},
+    {"file": "list-lines.pdf", "result": "list", "pages": [2], "people": 4},
+    {"file": "list-two-pages.pdf", "result": "list", "pages": [3, 4], "people": 25},
+    {"file": "clean-simple.pdf", "result": "none", "pages": [], "people": 0},
+    {"file": "clean-tricky.pdf", "result": "none", "pages": [], "people": 0},
+    {"file": "scan.pdf", "result": "unreadable", "pages": [1, 2], "people": 0},
+    {"file": "one-person.pdf", "result": "one_person", "pages": [2], "people": 1},
+    {"file": "mixed.pdf", "result": "partly_unreadable", "pages": [3], "people": 0}
+]
