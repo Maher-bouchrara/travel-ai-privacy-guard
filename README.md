@@ -84,6 +84,25 @@ Speed: about 10 ms per PDF. Package: `smalot/pdfparser`, to read the text.
 - In an old programme, the trip dates can look like birth dates.
 - The app cannot read photos. If a page has text and a photo of a list, it says "no list".
 
+## Results: HelpSearch
+
+**Small words:** `a`, `the`, `to`, `is`, `do`, `can`, `should`, `I`, `my`, `you`, `how`, `what`...
+(full list in `app/Services/HelpSearch.php`). They say nothing about the subject.
+
+**Score:** each word of the question found in the article gives 1 point, or 0.1 for a small word.
+Endings are removed first (`bookings` = `book`). The highest score is first.
+
+Example: "How can I cancel my trip"
+
+| Article | Real words | Small words | Score |
+|---|---|---|---|
+| Cancel a trip and get a refund | cancel x3, trip x2 | my | **5.1** |
+| Change the dates of a trip | trip x4 | my, can | **4.2** |
+
+**Right article first:** 17 of 30 when all words gave 1 point, **22 of 30** with small words at 0.1.
+
+**What does not work yet:** synonyms. "Where can I register?" does not find "Create an account".
+
 ## What I would do next
 
 ### Redaction
