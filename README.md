@@ -73,6 +73,17 @@ Speed: about 1 ms per message. Memory: 24 MB for the whole script.
 I would run a small AI model on our own server (for example GLiNER), so the text never leaves it.
 My estimate, not measured: 0.5 to 1 GB of memory and 50 to 200 ms per message.
 
+## Results: PdfCheck
+
+**8 of 8 test PDFs give the right answer.** I also used them to build the rules, so other PDFs may do worse.
+Speed: about 10 ms per PDF. Package: `smalot/pdfparser`, to read the text.
+
+**What does not work yet**
+
+- A list with only names is not found.
+- In an old programme, the trip dates can look like birth dates.
+- The app cannot read photos. If a page has text and a photo of a list, it says "no list".
+
 ## What I would do next
 
 ### Redaction
@@ -82,3 +93,8 @@ My estimate, not measured: 0.5 to 1 GB of memory and 50 to 200 ms per message.
 - **Compare words by meaning** with a small local embedding model, so "ring her" works like "call her"
   without adding every word to the list.
 - **Use a score** instead of yes or no: high = hide, low = keep, middle = ask the user.
+
+## How I worked
+
+I used an AI tool to help me write the code and the test data.
+I read and tested each part before adding it, and I can explain it.
