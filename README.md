@@ -65,7 +65,6 @@ Speed: about 1 ms per message. Memory: 24 MB for the whole script.
 
 **What does not work yet**
 
-- The 2 leaks of the final test: a passport with spaces (`A 4071 8265`) and a US phone without `+1`.
 - A phone just after a file word is kept: `Dossier Martin 0639981274`.
 - 8 digits with no phone word before are kept: `Ana 25565854`.
 - The same date written in two ways gets two placeholders.
