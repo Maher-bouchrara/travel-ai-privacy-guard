@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { type BreadcrumbItem } from '@/types';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
-import { Bot, PanelLeft, X } from 'lucide-vue-next'; // icons
+import { Bot,Lock, PanelLeft, X } from 'lucide-vue-next'; // icons
 import { ref } from 'vue';
 
 const breadcrumbs: BreadcrumbItem[] = [{ title: 'Redaction', href: '/redaction' }];
@@ -92,7 +92,7 @@ function send() {
                                 <!-- me: on the right, in a grey bubble -->
                                 <div class="max-w-[80%] self-end rounded-2xl bg-muted p-3">
                                     <p>{{ message.text }}</p>
-                                    <p class="text-xs opacity-60">🔒 The AI received: {{ message.hidden_text }}</p>
+                                    <p class="text-xs opacity-60"><Lock class="inline size-3" /> The AI received: {{ message.hidden_text }}</p>
                                 </div>
 
                                 <!-- the AI: on the left, with its avatar -->
