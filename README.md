@@ -28,6 +28,23 @@ php artisan migrate:fresh --seed
 
 `migrate:fresh` deletes everything in the local database, then recreates it with the test users.
 
+## Enhanced help search (optional)
+
+Without these 2 steps, everything works except the **Enhanced** button.
+
+1. Download the model (135 MB, from Hugging Face):
+
+```bash
+php -d memory_limit=1G vendor/bin/transformers download Xenova/multilingual-e5-small feature-extraction --cache-dir=storage/app/models
+```
+
+2. In `php.ini` (`php --ini` shows where it is), these 2 lines must be on, with no `;` before them. Then restart the app:
+
+```ini
+extension=ffi
+ffi.enable=true
+```
+
 ## Run
 
 ```bash
@@ -86,22 +103,27 @@ Speed: about 10 ms per PDF. Package: `smalot/pdfparser`, to read the text.
 
 ## Results: HelpSearch
 
-**Small words:** `a`, `the`, `to`, `is`, `do`, `can`, `should`, `I`, `my`, `you`, `how`, `what`...
-(full list in `app/Services/HelpSearch.php`). They say nothing about the subject.
+10 articles and 30 questions, written before the search. Right article first:
 
-**Score:** each word of the question found in the article gives 1 point, or 0.1 for a small word.
-Endings are removed first (`bookings` = `book`). The highest score is first.
-
-Example: "How can I cancel my trip"
-
-| Article | Real words | Small words | Score |
+| Version | English | French | Spanish |
 |---|---|---|---|
-| Cancel a trip and get a refund | cancel x3, trip x2 | my | **5.1** |
-| Change the dates of a trip | trip x4 | my, can | **4.2** |
+| Simple, all words = 1 point | 17 of 30 | - | - |
+| Simple, small words = 0.1 point | 22 of 30 | - | - |
+| **Enhanced** | **24 of 30** | **20 of 30** | **22 of 30** |
 
-**Right article first:** 17 of 30 when all words gave 1 point, **22 of 30** with small words at 0.1.
+**Simple** counts the words of the question in each article. A real word gives 1 point,
+a small word (`can`, `my`, `the`...) gives 0.1. Endings are removed first (`bookings` = `book`).
+Example: "How can I cancel my trip" gives 5.1 to "Cancel a trip" and 4.2 to "Change the dates".
 
-**What does not work yet:** synonyms. "Where can I register?" does not find "Create an account".
+**Enhanced** compares the meaning. A small language model (`multilingual-e5-small`) turns each text into
+384 numbers, then I calculate the similarity. It runs on the computer: no question is sent outside.
+Package: `codewithkyrian/transformers`.
+
+**What does not work yet**
+
+- Simple does not know synonyms: "Where can I register?" does not find "Create an account". Enhanced does.
+- Enhanced takes about 3 seconds and 500 MB of memory, because it loads the model each time.
+- I compared 3 models with these same questions, so other questions may do worse.
 
 ## What I would do next
 
