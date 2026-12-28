@@ -169,7 +169,8 @@ class Redactor
 
         // 2 digits: 27 -> 2027, 74 -> 1974
         if ($year < 100) {
-            $year += $year > 40 ? 1900 : 2000;
+            $limit = now()->year - 2000 + 5;
+            $year += $year > $limit ? 1900 : 2000;
         }
 
         // this year or last year: not sure, so ask the user, and hide it for now
