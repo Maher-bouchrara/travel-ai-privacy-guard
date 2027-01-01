@@ -35,6 +35,14 @@ class RedactionTest extends TestCase
             }
         }
     }
+    
+    // Some computers write "é" as "e" + "´": it must be hidden too
+    public function test_special_accents_are_hidden()
+    {
+        $text = normalizer_normalize('Née le 12 août 1990', \Normalizer::FORM_D);   // write the accents in 2 parts
+
+        $this->assertSame('Née le [BIRTHDATE_1]', (new Redactor)->hide($text, $this->newConversation()));
+    }
 
     // 2. Same value = same placeholder, and the real values come back
     public function test_same_value_gets_the_same_placeholder()
