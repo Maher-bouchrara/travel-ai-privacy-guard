@@ -125,6 +125,15 @@ Package: `codewithkyrian/transformers`.
 - Enhanced takes about 3 seconds and 500 MB of memory, because it loads the model each time.
 - I compared 3 models with these same questions, so other questions may do worse.
 
+## Premium design (extra)
+
+The **Premium** button, at the top right, switches the app to a second design with animations.
+The PHP code and the rules stay the same. To remove it: delete `resources/js/premium-design` and its lines in `app.ts`.
+
+**This part was made by an AI tool, with my prompts and choices, and so was the login image.** I tested it by hand, and the tests do not cover it.
+The answer comes word by word on the screen only: the server sends it all at once.
+Package: `motion-v`, for the animations.
+
 ## What I would do next
 
 ### Redaction
@@ -138,4 +147,4 @@ Package: `codewithkyrian/transformers`.
 ## How I worked
 
 I used an AI tool to help me write the code and the test data.
-I read and tested each part before adding it, and I can explain it.
+Except for the premium design, I read and tested each part before adding it, and I can explain it.

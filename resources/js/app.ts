@@ -6,6 +6,8 @@ import type { DefineComponent } from 'vue';
 import { createApp, h } from 'vue';
 import { ZiggyVue } from '../../vendor/tightenco/ziggy';
 import { initializeTheme } from './composables/useAppearance';
+import { findPremium, premium } from './premium-design/design';
+import DesignToggle from './premium-design/DesignToggle.vue';
 
 // Extend ImportMeta interface for Vite...
 declare module 'vite/client' {
@@ -24,9 +26,10 @@ const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
 createInertiaApp({
     title: (title) => `${title} - ${appName}`,
-    resolve: (name) => resolvePageComponent(`./pages/${name}.vue`, import.meta.glob<DefineComponent>('./pages/**/*.vue')),
+    // premium design on, and this page has a premium version: open it. If not: the normal page
+    resolve: (name) => (premium.value && findPremium(name)?.()) || resolvePageComponent(`./pages/${name}.vue`, import.meta.glob<DefineComponent>('./pages/**/*.vue')),
     setup({ el, App, props, plugin }) {
-        createApp({ render: () => h(App, props) })
+        createApp({ render: () => [h(App, props), h(DesignToggle)] })
             .use(plugin)
             .use(ZiggyVue)
             .mount(el);
