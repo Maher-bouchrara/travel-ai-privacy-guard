@@ -18,9 +18,8 @@ use Inertia\Inertia;
 // ->middleware([...]) : checks done BEFORE the function (logged in + email verified)
 // ->name('...')       : nickname of the route, used by route('...') and to_route('...')
 
-Route::get('/', function () {
-    return Inertia::render('Welcome');
-})->name('home');
+// the first page is the login form
+Route::redirect('/', '/login')->name('home');
 
 Route::get('dashboard', function () {
     return Inertia::render('Dashboard');
