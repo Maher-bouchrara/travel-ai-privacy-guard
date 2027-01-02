@@ -101,6 +101,15 @@ class RedactionTest extends TestCase
         $this->assertSame(0, $conversation->messages()->count());
     }
     
+    // 6. In the database, the real values are encrypted
+    public function test_real_values_are_encrypted()
+    {
+        (new Redactor)->hide('Write to ana@example.com', $this->newConversation());
+
+        $this->assertDatabaseCount('vault_items', 1);   // the value is saved...
+        $this->assertDatabaseMissing('vault_items', ['value' => 'ana@example.com']);   // ...but we cannot read it
+    }
+    
     // a new user with an empty conversation
     private function newConversation(): Conversation
     {
